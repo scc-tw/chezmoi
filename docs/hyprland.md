@@ -82,7 +82,7 @@ journalctl --user -u dotfiles-waybar.service -b -n 80 --no-pager
 
 ## 保留與停用的舊功能
 
-主要快捷鍵保留：`SUPER+Enter` 開 kitty、`SUPER+B` 開 Firefox、`SUPER+E` 開 Nautilus、`SUPER+CTRL+Enter` 開 Rofi，原有工作區、視窗移動、截圖、剪貼簿與媒體按鍵均已移植。`SUPER+CTRL+K` 從執行中的 Hyprland 查詢真正的快捷鍵清單。
+主要快捷鍵保留：`SUPER+Enter` 開 kitty、`SUPER+B` 開 Brave、`SUPER+E` 開 Nautilus、`SUPER+CTRL+Enter` 開 Rofi，原有工作區、視窗移動、截圖、剪貼簿與媒體按鍵均已移植。Waybar 的瀏覽器按鈕同樣開啟 Brave。`SUPER+CTRL+K` 從執行中的 Hyprland 查詢真正的快捷鍵清單。
 
 應用程式啟動器是 **Rofi**：點 Waybar 左上角的 **Apps**，或按 `SUPER+CTRL+Enter` 開啟。底部的 **nwg-dock-hyprland（Dock）** 已從 `hyprland.start` 移除，不再隨登入啟動；其套件與舊設定仍保留。
 

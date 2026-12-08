@@ -18,3 +18,8 @@
     margin: 3px 0;
 }
 #idle_inhibitor.activated { color: @primary; }
+
+/* Use an installed icon font; keep the bell and badge on the same baseline. */
+#custom-notification {
+    font-family: "JetBrainsMono Nerd Font";
+}

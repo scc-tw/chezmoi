@@ -8,7 +8,8 @@
 @define-color fontcolor @on_surface;
 
 * {
-    font-family: "Fira Sans Semibold";
+    /* Resolve private-use icon glyphs before falling back to unrelated fonts. */
+    font-family: "Fira Sans Semibold", "JetBrainsMono Nerd Font";
 }
 
 /* Control Center */

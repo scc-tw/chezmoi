@@ -40,7 +40,7 @@ local function toggle_game_mode()
 end
 
 run("SUPER + RETURN", "kitty", "Open the terminal")
-run("SUPER + B", "firefox", "Open the browser")
+run("SUPER + B", "brave", "Open Brave")
 run("SUPER + E", "nautilus --new-window", "Open the filemanager")
 run("SUPER + CTRL + C", "gnome-calculator", "Open the calculator")
 bind("SUPER + Q", hl.dsp.window.close(), "Kill active window")
