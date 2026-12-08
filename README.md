@@ -8,9 +8,23 @@
 
 ## 目錄
 
-沿用家目錄結構：`.bashrc`、`.zshrc` 等放在根目錄，應用程式設定放在 `.config/`。repo 內保存實體檔案，家目錄的 34 個設定入口透過符號連結指向這裡，這個 repo 是這批設定的唯一維護來源（SSOT）。目前使用一般檔案結構，尚未轉換成 chezmoi 的來源格式，也沒有自動安裝流程。
+沿用家目錄結構：`.bashrc`、`.zshrc` 等放在根目錄，應用程式設定放在 `.config/`。repo 內保存實體檔案，家目錄的設定入口透過符號連結指向這裡，這個 repo 是這批設定的唯一維護來源（SSOT）。目前使用一般檔案結構，尚未轉換成 chezmoi 的來源格式，也沒有自動安裝流程。
 
 例如 `~/.bashrc` 指向 `~/git/chezmoi/.bashrc`，`~/.config/fish` 指向 `~/git/chezmoi/.config/fish`。編輯任一入口都會修改 repo 內同一份檔案；程式是否需要重載設定，依各程式的行為而定。
+
+## 終端
+
+使用 kitty 與 Catppuccin Latte 淺色主題，背景不透明。設定與配色保存在：
+
+- [kitty.conf](.config/kitty/kitty.conf)：載入 Latte，背景透明度設為 `1.0`。
+- [catppuccin-latte.conf](.config/kitty/themes/catppuccin-latte.conf)：官方配色的本機副本。
+- [xdg-terminals.list](.config/xdg-terminals.list)：內容為 `kitty.desktop`，家目錄的 `~/.config/xdg-terminals.list` 連到這份檔案。
+
+GNOME 的預設終端啟動命令是 `xdg-terminal-exec`，需要安裝同名套件；在 Arch 可執行 `sudo pacman -S --needed kitty xdg-terminal-exec`。設定好後，`xdg-terminal-exec --print-id` 應輸出 `kitty.desktop`。Nautilus 的 open-any-terminal 設定使用 kitty，GNOME Dock 的 Console 圖示也已換成 kitty。
+
+GNOME 的這些整合設定存於 dconf，沒有隨上述檔案連結自動部署。這次修改前的本機設定備份位於 `~/.local/state/dotfiles-backups/20261208T004729Z-kitty/terminal.json`。
+
+配色來源固定為 [catppuccin/kitty 的 `177d447` 版本](https://github.com/catppuccin/kitty/blob/177d447f0c3626959ef001b4605f5d844541fd63/themes/latte.conf)，附有 [MIT 授權](.config/kitty/themes/LICENSE.catppuccin)。重新開啟 kitty 即會載入；既有視窗可用 `Ctrl+Shift+F5` 重載設定。
 
 ## 匯入來源
 
