@@ -15,7 +15,7 @@
 | [hypridle.conf](../.config/hypr/hypridle.conf) | 閒置鎖屏、螢幕電源；不自動 suspend |
 | [hyprpaper.conf](../.config/hypr/hyprpaper.conf) | 桌布後端的初始設定；啟動時由 Waypaper 恢復已選桌布 |
 | [waybar/config.jsonc](../.config/waybar/config.jsonc) | 固定的 Waybar 模組設定 |
-| [waybar/style.css](../.config/waybar/style.css) | 沿用 modern/light 外觀與現有配色 |
+| [waybar/style.css](../.config/waybar/style.css) | 現用模組的樣式與右側功能分組；沿用暖色淺色配色 |
 | [dotfiles-waybar.service](../.config/systemd/user/dotfiles-waybar.service) | 單一 Waybar 程序、異常退出後重啟、journal 記錄 |
 
 Waybar unit 以單一檔案連結到 `~/.config/systemd/user/dotfiles-waybar.service`，沒有取代整個 systemd 設定目錄，也沒有 enable。只在 Hyprland 啟動事件中呼叫 launcher；設定 reload 不會重新執行 autostart。離開 graphical session 時，systemd 會停止這個 unit。
@@ -86,18 +86,37 @@ journalctl --user -u dotfiles-waybar.service -b -n 80 --no-pager
 
 應用程式啟動器是 **Rofi**：點 Waybar 左上角的 **Apps**，或按 `SUPER+CTRL+Enter` 開啟。底部的 **nwg-dock-hyprland（Dock）** 已從 `hyprland.start` 移除，不再隨登入啟動；其套件與舊設定仍保留。
 
-舊 `hyprland.conf`、`conf/` 與 Waybar `themes/`、`modules.json` 仍保存供參考；新的 Hyprland 不會載入舊設定樹。Waybar 只重用 modern 主題的 CSS 與配色，舊各主題的 config 不在現用路徑。之後請修改上表的檔案。
+舊 `hyprland.conf`、`conf/` 與 Waybar `themes/`、`modules.json` 仍保存供參考；新的 Hyprland 不會載入舊設定樹。Waybar 的 `style.css` 只匯入現有 `colors.css` 配色，不再匯入舊主題 CSS；舊各主題的 config 也不在現用路徑。之後請修改上表的檔案。
 
 依賴 ML4W app 的設定／emoji/sidebar 快捷鍵、舊 Waybar 主題切換、桌布自動輪播及舊 hyprshade 切換暫未掛回。原有本地截圖、剪貼簿與登出選單腳本仍會使用，但不需要重新安裝 ML4W。不要手動執行存檔中的安裝器、`xdg.sh` 或舊設定生成工具。
 
 已安裝的 Waypaper 2.9 會容忍 hyprpaper 移除 preload/unload，日常選圖仍走 wallpaper IPC；但它的 **Restart Hyprpaper** 按鈕仍使用舊的 Hyprland exec dispatcher，這次未修改套件程式碼。需要恢復桌布時可從 Hyprland 終端執行 `waypaper --restore`。
 
-## TODO（暫緩，待討論）
+## Waybar 右側整理（已套用）
 
-- [ ] 加入 Waybar 效能模式按鈕：優先使用內建 `power-profiles-daemon` 模組，提供 performance／balanced／power-saver。本機服務與三種模式已可用，不需為此更新套件。
-- [ ] 重新整理 Waybar 右側模組與系統匣：討論常駐的網路、音量、藍牙、效能模式，硬體資訊抽屜，以及應用程式 tray 是否折疊；保留 Fcitx 中英文狀態的可見性需求。尚未決定最終排列與互動方式。
+- [x] 加入內建 `power-profiles-daemon` 模組，常駐顯示圖示與完整模式名稱；左鍵循環切換，右鍵反向切換。啟動／重載 Waybar 只讀取現有模式，不會強制設定 performance。
+- [x] 完成右側功能分組與硬體抽屜；系統匣常駐，方便查看 Fcitx 中英文狀態。
+
+左側 Apps、工作區、瀏覽器與檔案管理器，以及中央視窗標題維持原有排列。右側由左至右如下：
+
+| 區域 | 顯示與操作 |
+| --- | --- |
+| 連線與音量 | Wi-Fi SSID → 藍牙圖示 → 音量；訊號強度放進 tooltip。Wi-Fi 圖示後保留 4 個空白，音量圖示後也保留 4 個空白。點擊分別開啟網路、藍牙與音量設定，音量可用滾輪調整 |
+| 電池 | 有電池時顯示；目前桌機自動隱藏 |
+| 效能與硬體 | 模式名稱常駐；點晶片圖示展開／收起 CPU、RAM、Disk，展開時按鈕加深。硬體數值點擊開啟 htop。模式按鈕與抽屜分屬不同模組，互不觸發 |
+| 防閒置 | 咖啡杯常駐；點擊切換，啟用時加深底色，暫時阻止閒置鎖屏 |
+| 系統匣 | 不折疊、不過濾 Fcitx；使用較深底色，讓 Fcitx 提供的淺色圖示清楚可見 |
+| 通知、電源、時鐘 | 通知左鍵開面板、右鍵切換勿擾；電源左鍵開選單、右鍵鎖屏；時鐘固定最右側 |
+
+不再顯示 `hyprland/language`：它代表鍵盤布局，不是 Fcitx 的中英文狀態。硬體資訊使用 Waybar 0.16.0 原生 `click-to-reveal` 抽屜，效能模式使用 D-Bus 原生模組；沒有新增常駐腳本或套件。字型使用本機的 Fira Sans Semibold 與 JetBrainsMono Nerd Font，避免舊 Font Awesome 字型名稱造成圖示誤用其他字型。
 
 收納參考：[Omarchy 的 tray 抽屜](https://github.com/omacom/omarchy/blob/master/config/waybar/config.jsonc)、[JaKooLit 的功能分組與抽屜](https://github.com/JaKooLit/Hyprland-Dots/blob/main/config/waybar/ModulesGroups)、[00Darxk 的常駐功能分組](https://github.com/00Darxk/dotfiles/blob/main/waybar/config.jsonc)。只借用配置方式，以現有 Waybar 0.16.0 內建功能和簡單維護為優先。
+
+## 桌布
+
+目前使用使用者放入 repo 的 [`.config/hypr/wallpapers/polly-bite.png`](../.config/hypr/wallpapers/polly-bite.png)，取代原本的 `cat.png`。`~/.config/hypr` 的現有 symlink 讓桌面直接使用 repo 裡的圖片。
+
+`hyprpaper.conf` 的初始桌布與 Waypaper 的 `config.ini` 都指向 `~/.config/hypr/wallpapers/polly-bite.png`；下次登入時 `waypaper --restore` 會恢復這張圖。Waypaper 的選圖目錄也改為 `~/.config/hypr/wallpapers`，新增桌布可放在同一目錄。使用 cover 填滿螢幕，維持圖片比例；換桌布不會自動更改 Waybar 配色。
 
 ## 驗證與限制
 
@@ -108,6 +127,8 @@ journalctl --user -u dotfiles-waybar.service -b -n 80 --no-pager
 - launcher 以假的 systemctl 與臨時 socket 驗證 GNOME 防誤啟動、start/reload/restart/toggle/stop；沒有操作真正的服務。
 
 以上是初次整理時的離線驗證。`--verify-config` 在隔離環境會額外印出無法建立 IPC socket 的訊息，但設定結果與 exit code 均成功，驗證命令沒有開啟 compositor。後續使用者已成功登入 Hyprland，並確認新酷音可輸入繁體中文；其他硬體與應用程式整合仍需日常使用驗證，不能保證 Waybar 永遠不會崩潰。
+
+右側整理後已重新通過 JSON／GTK CSS 解析與圖示字型覆蓋檢查，並在目前桌面實測硬體抽屜點擊展開、再次點擊收起。Waybar 經 service reload 套用，主程序 PID 不變、`NRestarts=0`；效能模式仍為原先的 performance，沒有為了測試循環切換模式。桌布已透過 hyprpaper IPC 套用並查看實際畫面；原圖複製內容與兩個持久設定的 symlink 目標也已核對。
 
 固定版本依據：
 

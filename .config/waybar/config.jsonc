@@ -18,11 +18,9 @@
     "hyprland/window"
   ],
   "modules-right": [
-    "pulseaudio",
-    "bluetooth",
-    "network",
+    "group/connectivity",
     "battery",
-    "group/hardware",
+    "group/system",
     "idle_inhibitor",
     "tray",
     "custom/notification",
@@ -60,11 +58,15 @@
     },
     "separate-outputs": true
   },
+  "group/connectivity": {
+    "orientation": "inherit",
+    "modules": ["network", "bluetooth", "pulseaudio"]
+  },
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
-    "format-bluetooth": "{volume}% {icon} {format_source}",
-    "format-bluetooth-muted": " {icon} {format_source}",
-    "format-muted": " {format_source}",
+    "format": "{icon}    {volume}%",
+    "format-bluetooth": "{icon}    {volume}% ",
+    "format-bluetooth-muted": " ",
+    "format-muted": "",
     "format-source": "{volume}% ",
     "format-source-muted": "",
     "format-icons": {
@@ -83,7 +85,7 @@
     "on-click": "pavucontrol"
   },
   "bluetooth": {
-    "format": " {status}",
+    "format": "",
     "format-disabled": "",
     "format-off": "",
     "interval": 30,
@@ -92,7 +94,7 @@
   },
   "network": {
     "format": "{ifname}",
-    "format-wifi": "   {essid} ({signalStrength}%)",
+    "format-wifi": "    {essid}",
     "format-ethernet": "  {ifname}",
     "format-disconnected": "Disconnected ⚠",
     "tooltip-format": " {ifname} via {gwaddri}",
@@ -119,41 +121,53 @@
       " "
     ]
   },
+  "group/system": {
+    "orientation": "inherit",
+    "modules": ["power-profiles-daemon", "group/hardware"]
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}  {profile}",
+    "tooltip-format": "Power profile: {profile}\nLeft: Next profile · Right: Previous profile\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
   "group/hardware": {
     "orientation": "inherit",
     "drawer": {
-      "transition-duration": 300,
-      "children-class": "not-memory",
-      "transition-left-to-right": false
+      "transition-duration": 200,
+      "click-to-reveal": true,
+      "transition-left-to-right": true
     },
     "modules": [
       "custom/system",
-      "disk",
       "cpu",
       "memory",
-      "hyprland/language"
+      "disk"
     ]
   },
   "custom/system": {
-    "format": "",
-    "tooltip": false
+    "format": "  ›",
+    "tooltip-format": "Click: Show / hide CPU, RAM and disk usage"
   },
   "disk": {
     "interval": 30,
-    "format": "D {percentage_used}% ",
-    "path": "/",
+    "format": "Disk {percentage_used}%",
+    "paths": ["/"],
     "on-click": "kitty --class dotfiles-floating -e htop"
   },
   "cpu": {
-    "format": "/ C {usage}% ",
+    "interval": 5,
+    "format": "CPU {usage}%",
     "on-click": "kitty --class dotfiles-floating -e htop"
   },
   "memory": {
-    "format": "/ M {}% ",
+    "interval": 5,
+    "format": "RAM {percentage}%",
     "on-click": "kitty --class dotfiles-floating -e htop"
-  },
-  "hyprland/language": {
-    "format": "/ K {short}"
   },
   "tray": {
     "icon-size": 21,
@@ -203,8 +217,8 @@
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
-      "activated": "",
-      "deactivated": ""
+      "activated": "",
+      "deactivated": ""
     },
     "tooltip-format": "Prevent idle lock: {status}"
   }

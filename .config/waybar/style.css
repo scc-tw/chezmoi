@@ -1,25 +1,148 @@
-/* Keep the existing modern/light palette and spacing. */
+/* Active stylesheet; the old themes directory is kept only for reference. */
 @import "colors.css";
-@define-color color11 @on_primary_fixed;
-@define-color backgroundlight @on_surface;
-@define-color backgrounddark @color11;
-@define-color workspacesbackground1 @on_surface;
-@define-color workspacesbackground2 @color11;
-@define-color bordercolor @on_surface;
-@define-color textcolor1 @on_surface;
-@define-color textcolor2 @color11;
-@define-color textcolor3 @on_surface;
-@define-color iconcolor @on_surface;
-@import "themes/ml4w-modern/style.css";
+@define-color panel mix(@on_surface, @secondary, 0.55);
 
-#custom-browser, #custom-files, #idle_inhibitor {
-    color: @iconcolor;
+* {
+    font-family: "Fira Sans Semibold", "JetBrainsMono Nerd Font";
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @on_surface;
+}
+
+tooltip {
+    background: @on_surface;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+tooltip label { color: @on_primary_fixed; }
+
+/* Keep the familiar launcher, workspaces and window title. */
+#custom-appmenu {
+    background: @on_surface;
+    color: @on_primary_fixed;
+    font-size: 16px;
+    border: 3px solid @on_surface;
+    border-radius: 5px;
+    padding: 0 10px;
+    margin: 2px 17px 2px 0;
+}
+
+#workspaces {
+    background: @on_surface;
+    border-radius: 5px;
+    padding: 0 2px;
+    margin: 2px 18px 3px 1px;
+    font-weight: bold;
+}
+
+#workspaces button {
+    background: @on_primary_fixed;
+    color: @on_surface;
+    border-radius: 3px;
+    padding: 0 6px;
+    margin: 3px 2px;
+    opacity: 0.4;
+    transition: all 0.1s linear;
+}
+
+#workspaces button.active { min-width: 30px; opacity: 1; }
+#workspaces button:hover { opacity: 0.7; box-shadow: none; text-shadow: none; }
+#workspaces button.urgent { background: @error; color: @on_error; opacity: 1; }
+
+#custom-browser, #custom-files {
+    color: @on_surface;
+    font-size: 20px;
     padding: 0 10px;
     margin: 3px 0;
 }
-#idle_inhibitor.activated { color: @primary; }
 
-/* Use an installed icon font; keep the bell and badge on the same baseline. */
-#custom-notification {
-    font-family: "JetBrainsMono Nerd Font";
+#window {
+    color: white;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 3px 15px 3px 0;
+    padding: 2px 10px 0;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
 }
+
+/* One light strip, with shared panels for related controls. */
+.modules-right {
+    background: @on_surface;
+    color: @on_primary_fixed;
+    font-size: 14px;
+    border-radius: 8px;
+    padding: 0 4px;
+    margin: 3px 0;
+}
+
+#connectivity, #system, #tray {
+    background: @panel;
+    border-radius: 5px;
+    margin: 2px 4px;
+}
+
+#network, #bluetooth, #pulseaudio, #power-profiles-daemon,
+#custom-system, #cpu, #memory, #disk {
+    padding: 0 8px;
+    border-radius: 4px;
+}
+
+#network:hover, #bluetooth:hover, #pulseaudio:hover,
+#power-profiles-daemon:hover, #custom-system:hover,
+#cpu:hover, #memory:hover, #disk:hover {
+    background: alpha(@primary_container, 0.12);
+}
+
+#power-profiles-daemon.performance { color: @primary_container; }
+#power-profiles-daemon.power-saver { color: @on_tertiary_fixed_variant; }
+
+#hardware {
+    border-left: 1px solid alpha(@on_primary_fixed, 0.25);
+    margin: 3px 0;
+}
+
+#hardware.expanded #custom-system {
+    background: @primary_container;
+    color: @on_primary_container;
+}
+
+#cpu, #memory, #disk { font-size: 13px; }
+#memory, #disk { border-left: 1px solid alpha(@on_primary_fixed, 0.15); }
+
+#idle_inhibitor, #custom-notification, #custom-exit {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 18px;
+    padding: 0 8px;
+    margin: 2px;
+    border-radius: 4px;
+}
+
+#idle_inhibitor:hover, #custom-notification:hover, #custom-exit:hover {
+    background: @panel;
+}
+
+#idle_inhibitor.activated {
+    background: @primary_container;
+    color: @on_primary_container;
+}
+
+/* Fcitx supplies light pixmaps: a dark panel keeps both 中 and keyboard legible. */
+#tray {
+    background: @primary_container;
+    color: @on_primary_container;
+    padding: 0 8px;
+}
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { background: @error; border-radius: 4px; }
+#tray menu { background: @on_surface; color: @on_primary_fixed; }
+
+#battery { padding: 0 8px; }
+#battery.warning { color: @primary_container; }
+#battery.critical:not(.charging) { background: @error; color: @on_error; }
+
+#clock { font-size: 16px; padding: 0 8px; }
