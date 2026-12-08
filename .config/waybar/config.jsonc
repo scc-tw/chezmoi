@@ -126,7 +126,7 @@
     "modules": ["power-profiles-daemon", "group/hardware"]
   },
   "power-profiles-daemon": {
-    "format": "{icon}  {profile}",
+    "format": "{icon}    {profile}",
     "tooltip-format": "Power profile: {profile}\nLeft: Next profile · Right: Previous profile\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
     "format-icons": {
       "default": "",
