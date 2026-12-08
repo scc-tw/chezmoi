@@ -118,6 +118,8 @@ journalctl --user -u dotfiles-waybar.service -b -n 80 --no-pager
 
 `hyprpaper.conf` 的初始桌布與 Waypaper 的 `config.ini` 都指向 `~/.config/hypr/wallpapers/polly-bite.png`；下次登入時 `waypaper --restore` 會恢復這張圖。Waypaper 的選圖目錄也改為 `~/.config/hypr/wallpapers`，新增桌布可放在同一目錄。使用 cover 填滿螢幕，維持圖片比例；換桌布不會自動更改 Waybar 配色。
 
+鎖屏的 [hyprlock.conf](../.config/hypr/hyprlock.conf) 也以 `$wallpaper` 指向同一張 Polly 圖片，供中央圖片與全螢幕背景共用。背景使用 Hyprlock 內建 `blur_passes = 3` 保留模糊效果，不再依賴 ML4W 的 `blurred_wallpaper.png`／`square_wallpaper.png` 快取；下次啟動鎖屏就會讀取新設定。
+
 ## 驗證與限制
 
 - 本機 `Hyprland --verify-config` 自動找到透過 symlink 部署的 `hyprland.lua`，結果為 `config ok`；指定 repo 入口驗證也通過。
