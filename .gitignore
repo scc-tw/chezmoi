@@ -1,0 +1,15 @@
+# Local agent state and credentials
+/.agents/
+/.aws/
+/.codex/
+
+# Runtime state and editor temporary files
+**/.cache/
+**/__pycache__/
+*.pyc
+*.swp
+*.swo
+*~
+.DS_Store
+/.config/fish/fish_history
+/.config/btop/btop.log
