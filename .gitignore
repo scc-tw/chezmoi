@@ -13,3 +13,4 @@
 .DS_Store
 /.config/fish/fish_history
 /.config/btop/btop.log
+/.config/fcitx5/conf/cached_layouts

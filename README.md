@@ -1,10 +1,11 @@
 # Linux dotfiles
 
-目前使用 Arch Linux + GNOME，預設 shell 是 fish。這裡保存個人設定，之後自行維護，不再透過 ML4W 更新。Hyprland 相關設定先保留，之後再整理。
+目前使用 Arch Linux + Hyprland 0.57.2，預設 shell 是 fish，GNOME 仍保留。這裡保存個人設定，之後自行維護，不再透過 ML4W 更新。已完成現有版本的設定移植，並確認能登入 Hyprland 與使用新酷音輸入繁體中文。
 
 ## 參考筆記
 
 - [Dotfiles 架構參考筆記](docs/architecture-notes.md)：朋友 repo 的分工、chezmoi 與目前 symlink 的差異，以及適合借用的設計。
+- [Hyprland 與 Waybar 維護筆記](docs/hyprland.md)：0.57.2 相容性修正、現用檔案、快捷鍵與 Waybar 維護方式。
 
 ## 目錄
 
@@ -37,7 +38,7 @@ GNOME 的這些整合設定存於 dconf，沒有隨上述檔案連結自動部�
 
 管理範圍是上述來源的現用設定，沒有匯出 GNOME 的 dconf 設定。家目錄的現用連結已改指向本 repo；兩個原本失效的連結仍保持原狀。
 
-`.config/ml4w` 與 `config.dotinst` 是原有腳本、素材和安裝器描述的存檔。部分設定仍會呼叫 ML4W 工具或使用本機路徑；本次沒有執行這些腳本或驗證整套桌面能否在新機器上運作。
+`.config/ml4w` 與 `config.dotinst` 保存原有腳本、素材和安裝器描述。新的 Hyprland 入口不再啟動 ML4W 管理程式；仍使用少量本地素材與剪貼簿、截圖、登出選單腳本。舊版設定與工具未全面移植，使用範圍見 Hyprland 維護筆記。
 
 ## 連結備份
 
